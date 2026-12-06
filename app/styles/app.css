@@ -1,1 +1,8 @@
+@import '@creodahn/ember-core-ui/styles/tokens.css';
+
 /* Ember supports plain CSS out of the box. More info: https://cli.emberjs.com/release/advanced-use/stylesheets/ */
+body {
+  height: 100dvh;
+  margin: 0;
+  width: 100dvw;
+}

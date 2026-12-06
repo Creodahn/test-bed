@@ -1,11 +1,10 @@
 import { on } from '@ember/modifier';
 import { registerDestructor } from '@ember/destroyable';
 import { tracked } from '@glimmer/tracking';
-import Core from '../../core';
+import Core from '@creodahn/ember-core-ui/core';
 import styles from './option.module.css';
 
 export default class InputRadioKnobOption extends Core {
-  #setupRun = false;
   baseClass = styles.option;
   classesToMap = ['enable-transitions', 'invert-padding'];
   elementsToRegister = [{ selector: 'input' }, { selector: 'span' }];
@@ -98,11 +97,14 @@ export default class InputRadioKnobOption extends Core {
     this.args.onActiveChange?.();
   }
 
+  setActive = () => {
+    this.isActive = true;
+  }
+
   setup = () => {
-    if (this.#setupRun || this.angle >= 360) return;
+    if (this.angle >= 360) return;
 
     this.#calculatePosition();
-    this.#setupRun = true;
 
     // Enable transitions after initial render
     requestAnimationFrame(() => {
@@ -114,7 +116,6 @@ export default class InputRadioKnobOption extends Core {
     <label
       class={{styles.option}}
       data-position={{this.position}}
-      style={{this.props}}
       {{this.calculatePosition}}
       {{this.setupComponent}}
       {{on "click" this.click}}

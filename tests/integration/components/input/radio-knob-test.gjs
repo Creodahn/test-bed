@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'test-bed/tests/helpers';
 import { render } from '@ember/test-helpers';
-import RadioKnob from 'test-bed/components/radio-knob';
+import RadioKnob from 'test-bed/components/input/radio-knob';
 
 module('Integration | Component | input/radio-knob', function (hooks) {
   setupRenderingTest(hooks);

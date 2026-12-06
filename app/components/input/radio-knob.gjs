@@ -1,7 +1,7 @@
 import { debounce } from '@ember/runloop';
 import { hash } from '@ember/helper';
 import { tracked } from '@glimmer/tracking';
-import Core from '../core';
+import Core from '@creodahn/ember-core-ui/core';
 import Knob from './radio-knob/knob.gjs';
 import Option from './radio-knob/option';
 import styles from './radio-knob.module.css';
@@ -48,8 +48,8 @@ export default class InputRadioKnob extends Core {
     let active = this.options.findIndex(option => option?.input?.checked);
 
     if (active === -1) {
-      active += this.options.length;;
-      this.options[active].input.checked = true;
+      active += this.optionCount;
+      this.options[active].setActive();
     }
 
 
@@ -73,7 +73,7 @@ export default class InputRadioKnob extends Core {
   };
 
   <template>
-    <div class={{this.classes}} style={{this.props}} {{this.setupContainer}}>
+    <div class={{this.classes}} {{this.setupComponent}}>
       {{yield
         (hash
           knob=(component Knob

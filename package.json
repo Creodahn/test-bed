@@ -6,6 +6,7 @@
   "repository": "",
   "license": "MIT",
   "author": "",
+  "packageManager": "yarn@1.22.22",
   "directories": {
     "doc": "doc",
     "test": "tests"
@@ -13,10 +14,10 @@
   "scripts": {
     "build": "vite build",
     "format": "prettier . --cache --write",
-    "lint": "concurrently \"npm:lint:*(!fix)\" --names \"lint:\" --prefixColors auto",
+    "lint": "concurrently \"yarn:lint:*(!fix)\" --names \"lint:\" --prefixColors auto",
     "lint:css": "stylelint \"**/*.css\"",
-    "lint:css:fix": "concurrently \"npm:lint:css -- --fix\"",
-    "lint:fix": "concurrently \"npm:lint:*:fix\" --names \"fix:\" --prefixColors auto && npm run format",
+    "lint:css:fix": "concurrently \"yarn:lint:css -- --fix\"",
+    "lint:fix": "concurrently \"yarn:lint:*:fix\" --names \"fix:\" --prefixColors auto && yarn format",
     "lint:format": "prettier . --cache --check",
     "lint:hbs": "ember-template-lint .",
     "lint:hbs:fix": "ember-template-lint . --fix",
@@ -56,6 +57,7 @@
     "ember-cli": "~6.8.0",
     "ember-cli-babel": "^8.2.0",
     "ember-cli-deprecation-workflow": "^3.4.0",
+    "ember-concurrency": "^5.2.0",
     "ember-data": "~5.6.0",
     "ember-load-initializers": "^3.0.1",
     "ember-modifier": "^4.2.2",
@@ -88,6 +90,7 @@
     "edition": "octane"
   },
   "dependencies": {
-    "@glimmer/tracking": "^1.1.2"
+    "@glimmer/tracking": "^1.1.2",
+    "@creodahn/ember-core-ui": "git+https://github.com/Creodahn/ember-core-ui.git#v0.2.0"
   }
 }

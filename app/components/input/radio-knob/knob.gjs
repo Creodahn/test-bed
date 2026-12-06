@@ -1,9 +1,9 @@
 import { fn } from '@ember/helper';
 import { modifier } from 'ember-modifier';
-import { next } from '@ember/runloop';
+import { timeout } from 'ember-concurrency';
 import { on } from '@ember/modifier';
 import { tracked } from '@glimmer/tracking';
-import Core from '../../core';
+import Core from '@creodahn/ember-core-ui/core';
 import styles from './knob.module.css';
 
 export default class InputRadioKnobKnob extends Core {
@@ -46,15 +46,15 @@ export default class InputRadioKnobKnob extends Core {
     return diff;
   }
 
-  updateAngleFromOutside = modifier(() => {
+  updateAngleFromOutside = modifier(async () => {
     let { activeOption } = this.args;
 
     if ([undefined, null, this.activeOption].includes(activeOption)) return;
 
-    next(this, () => {
-      // Apply the shortest distance to the normalized angle
-      this.angle = this.calculateShortestPath(this.shiftAngle * activeOption);
-    });
+    await timeout(1);
+
+    // Apply the shortest distance to the normalized angle
+    this.angle = this.calculateShortestPath(this.shiftAngle * activeOption);
   })
 
   click = (...args) => {
@@ -76,12 +76,11 @@ export default class InputRadioKnobKnob extends Core {
   <template>
     <div
       class={{this.classes}}
-      style={{this.props}}
+      {{this.setupComponent}}
       {{this.updateAngleFromOutside}}
     >
       <button
         class={{this.styles.knob}}
-        style={{this.props}}
         type="button"
         {{on "click" this.click}}
         {{on "contextmenu" (fn this.click -1)}}
