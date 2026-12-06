@@ -91,6 +91,6 @@
   },
   "dependencies": {
     "@glimmer/tracking": "^1.1.2",
-    "@creodahn/ember-core-ui": "git+https://github.com/Creodahn/ember-core-ui.git#v0.2.0"
+    "@creodahn/ember-core-ui": "^0.3.0"
   }
 }

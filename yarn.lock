@@ -1006,10 +1006,17 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@creodahn/ember-core-ui@git+https://github.com/Creodahn/ember-core-ui.git#v0.2.0":
-  version "0.2.0"
-  resolved "git+https://github.com/Creodahn/ember-core-ui.git#f9d7ff3765382b591e25489a2008678c1e97de25"
+"@creodahn/core-ui-tokens@^0.3.0":
+  version "0.3.0"
+  resolved "https://npm.pkg.github.com/download/@creodahn/core-ui-tokens/0.3.0/08c26349cb2d56f268b1ba7cb8098197c630bfd8#08c26349cb2d56f268b1ba7cb8098197c630bfd8"
+  integrity sha512-MDQo546URpk1fpZka1galHBNvtdlBE7XBr1j7lbHfwKtp0qm9PhNtSFse05RwGuTrhWXftNi8ubBDDXr/ZsZFQ==
+
+"@creodahn/ember-core-ui@^0.3.0":
+  version "0.3.0"
+  resolved "https://npm.pkg.github.com/download/@creodahn/ember-core-ui/0.3.0/f95da59432b0eaee7941bf32a9062818a404a299#f95da59432b0eaee7941bf32a9062818a404a299"
+  integrity sha512-V8IriqsOX8/jqEdQDd9aJaasnbzmFztOSeyiVP8JMVP1rjKKXMeqaFhB3FJiYW7KfnMjBfFWkUyYRlNBxNW3XQ==
   dependencies:
+    "@creodahn/core-ui-tokens" "^0.3.0"
     "@embroider/addon-shim" "^1.8.9"
     decorator-transforms "^2.4.0"
     ember-element-helper "^0.8.8"
